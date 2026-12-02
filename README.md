@@ -1,17 +1,22 @@
 # Células Glías
 
-Video divulgativo en español que explica las células gliales, centrado en las **microglías**: las células inmunitarias residentes del sistema nervioso central.
+Serie de videos divulgativos en español sobre las células gliales, con el mismo estilo (tipografía Nunito, fondo azul noche, subtítulos y redacción) para poder unirlos después en uno solo.
 
 ## Contenido
 
-| Archivo | Descripción |
-|---|---|
-| `microglias.html` | Animación HTML/SVG de 8 escenas (~3 min) con subtítulos. Ábrela en cualquier navegador; incluye selector de ritmo (lento / normal / rápido). |
-| `microglias_sin_voz.mp4` | Exportación del video en 1920×1080 a 30 fps, sin narración, lista para añadir la voz. |
+| Video | Animación (HTML/SVG) | Exportación sin voz | Duración |
+|---|---|---|---|
+| **Microglías**: las guardianas del cerebro (defensa inmunitaria) | `microglias.html` | `microglias_sin_voz.mp4` | 3:00 |
+| **Oligodendrocitos**: los aislantes del cerebro (mielina) | `oligodendrocitos.html` | `oligodendrocitos_sin_voz.mp4` | 3:28 |
+| **Astrocitos**: los cuidadores del cerebro (apoyo, equilibrio y reparación) | `astrocitos.html` | `astrocitos_sin_voz.mp4` | 3:26 |
+
+Cada animación tiene 8 escenas con subtítulos, selector de ritmo (lento / normal / rápido) y se abre en cualquier navegador. Los MP4 están en 1920×1080 a 30 fps, sin narración, listos para añadir la voz.
+
+Cada célula tiene su propio color: microglía verde menta, oligodendrocito lila (mielina crema) y astrocito naranja.
 
 ## Cómo usarlo
 
-1. Abre `microglias.html` en el navegador para ver la animación con subtítulos.
+1. Abre el `.html` del video en el navegador para ver la animación con subtítulos.
 2. Usa el MP4 como base en tu editor de video y graba la narración encima siguiendo el guion de los subtítulos.
 
-El guion completo está dentro de `microglias.html` (un texto por subtítulo), así que para cambiar el texto basta con editar ese archivo.
+El guion completo está dentro de cada `.html` (un texto por subtítulo), así que para cambiar el texto basta con editar ese archivo.

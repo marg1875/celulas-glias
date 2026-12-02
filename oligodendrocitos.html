@@ -1,0 +1,475 @@
+<title>Oligodendrocitos en acción</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: video divulgativo para todo público
+   IDEA un documental de microscopio: el cerebro visto por dentro, de noche (hermano del video de microglías)
+   PICTURE escenario animado 16:9 con neuronas rosadas y oligodendrocitos lila que envuelven los axones con mielina crema
+   COLOUR fondo azul noche, neurona rosa, oligodendrocito lila, mielina crema, amarillo impulso, rojo alarma
+   TYPE Nunito 900 títulos + Nunito texto
+   LAYOUT escenario a todo el ancho arriba, controles debajo, guion y exportación al final; en móvil todo apilado */
+:root{color-scheme:dark;--bg:#070b1f;--panel:#10173a;--line:#26305e;--ink:#eef1ff;--mute:#a9b1d6;--glia:#b79cff;--neu:#f59ac0;--imp:#ffe066}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+h1{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--mute)}
+.stage{position:relative;aspect-ratio:16/9;background:#050818;border-radius:14px;overflow:hidden;container-type:inline-size;border:1px solid var(--line)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Nunito,system-ui,sans-serif;paint-order:stroke;stroke:#050818;stroke-width:8px;stroke-linejoin:round}
+.cap{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;font-weight:700;font-size:2.1cqw;line-height:1.35;color:#fff;background:rgba(3,5,18,.74);padding:.4em .9em;border-radius:.5em}
+.cap:empty{display:none}
+.stage:fullscreen{border-radius:0;border:0;width:100vw;height:100vh;aspect-ratio:auto}
+.stage.nocur{cursor:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:14px 8px}
+button,select{font:700 15px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--glia)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--glia);outline-offset:2px}
+#play{background:var(--glia);color:#170d3a;border-color:var(--glia);min-width:130px}
+#seek{flex:1 1 220px;accent-color:var(--glia);height:44px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+label.tg{display:flex;align-items:center;gap:6px;color:var(--mute);white-space:nowrap;min-height:44px}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+.scenes button{min-height:38px;padding:0 12px;font-size:14px;color:var(--mute)}
+.scenes button.on{color:#170d3a;background:var(--glia);border-color:var(--glia)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;padding-block:28px 56px;border-top:1px solid var(--line);margin-top:16px}
+h2{font-size:24px;font-weight:900;letter-spacing:-.01em;margin:0 0 12px}
+.guion p{margin:0 0 14px;max-width:68ch}
+.steps ol{padding-left:20px;margin:0}
+.steps li{margin-bottom:10px}
+kbd{font:800 14px Nunito,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cap{font-size:3cqw}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Oligodendrocitos en acción</h1>
+    <p>Animación sincronizada con la narración. Espacio para reproducir o pausar.</p>
+  </header>
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animación de oligodendrocitos y neuronas">
+      <defs>
+        <radialGradient id="gBg" cx="50%" cy="42%" r="78%"><stop offset="0" stop-color="#17214f"/><stop offset="1" stop-color="#050818"/></radialGradient>
+        <radialGradient id="gN" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd8e7"/><stop offset="1" stop-color="#df5d8e"/></radialGradient>
+        <radialGradient id="gRed" r="50%"><stop offset="0" stop-color="#ff5d4f" stop-opacity=".55"/><stop offset="1" stop-color="#ff5d4f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gMint" r="50%"><stop offset="0" stop-color="#b79cff" stop-opacity=".32"/><stop offset="1" stop-color="#b79cff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#gBg)"/>
+      <g id="dust"></g>
+      <g id="scenes"></g>
+    </svg>
+    <div class="cap" id="cap"></div>
+  </div>
+  <div class="bar">
+    <button id="play" type="button">Reproducir</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
+    <span class="time" id="time">0:00 / 0:00</span>
+    <select id="speed" aria-label="Ritmo de narración">
+      <option value="2.1">Narración lenta</option>
+      <option value="2.35" selected>Narración normal</option>
+      <option value="2.6">Narración rápida</option>
+    </select>
+    <label class="tg"><input type="checkbox" id="caps" checked> Subtítulos</label>
+    <button id="fs" type="button">Pantalla completa</button>
+  </div>
+  <div class="scenes" id="chips"></div>
+
+  <div class="cols">
+    <section class="guion">
+      <h2>Guion revisado</h2>
+      <div id="guion"></div>
+    </section>
+    <section class="steps">
+      <h2>Convertirla en video</h2>
+      <ol>
+        <li>Pulsa <b>Pantalla completa</b> y luego <kbd>Inicio</kbd> para volver a 0:00.</li>
+        <li>Empieza a grabar la pantalla. Windows: <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> (Xbox Game Bar) u OBS Studio. Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>5</kbd>, “Grabar pantalla completa”.</li>
+        <li>Pulsa <kbd>Espacio</kbd>. Al terminar, <kbd>Esc</kbd> y detén la grabación.</li>
+        <li>Graba tu voz leyendo el guion y únela en CapCut, Clipchamp o DaVinci Resolve. Exporta en MP4 1080p.</li>
+      </ol>
+      <p class="note">Atajos: <kbd>←</kbd> <kbd>→</kbd> cambian de escena, <kbd>C</kbd> subtítulos, <kbd>F</kbd> pantalla completa. Si tu voz va más lenta o rápida, cambia el ritmo de narración.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const set=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const f=n=>n.toFixed(1);
+const rng=s=>{s=(s*9301+49297)%233280+1;return()=>(s=s*16807%2147483647)/2147483647};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')+')'};
+const OLI='#b79cff',RED='#ff5d4f',GRAY='#8a93ad',NEU='#f59ac0',IMP='#ffe066',WHITE='#eef1ff',MYE='#f4efd9',CYAN='#7fd6ff',AMB='#ffb347',BLUE='#9cc3ff';
+const win=(A,i,fi=.5,fo=.5)=>Math.min(ease(A.st(i)/fi),ease((A.d(i)-A.st(i))/fo));
+const txt=(p,x,y,s,size=30,fill=WHITE,anchor='middle',w=800)=>{const e=el('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-weight':w},p);e.textContent=s;return e};
+const op=(e,v)=>{e.setAttribute('opacity',f(clamp(v)));e.style.display=v<=0.001?'none':''};
+const line=(p,x1,y1,x2,y2,c=NEU,w=7)=>el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-linecap':'round'},p);
+
+/* ---------- personajes ---------- */
+function makeNeuron(p,o){
+  const r=rng(o.seed||3),s=o.s||1,g=el('g',{transform:`translate(${o.x} ${o.y}) rotate(${o.rot||0}) scale(${s})`},p);
+  const dg=el('g',{stroke:NEU,'stroke-linecap':'round',fill:'none'},g);
+  const n=o.dend||5;
+  for(let i=0;i<n;i++){
+    const a=(.4+i*(1.2/(n-1)))*Math.PI+(r()-.5)*.3,L=90+r()*50,ex=Math.cos(a)*L,ey=Math.sin(a)*L,b0=(r()-.5)*40;
+    el('path',{d:`M0 0Q${f(Math.cos(a)*L*.5-Math.sin(a)*b0)} ${f(Math.sin(a)*L*.5+Math.cos(a)*b0)} ${f(ex)} ${f(ey)}`,'stroke-width':10},dg);
+    for(const k of[-1,1]){
+      const b=a+k*(.45+r()*.3),l=38+r()*35,x2=ex+Math.cos(b)*l,y2=ey+Math.sin(b)*l,b2=b+k*.45,l2=16+r()*14;
+      el('path',{d:`M${f(ex)} ${f(ey)}L${f(x2)} ${f(y2)}`,'stroke-width':5},dg);
+      el('path',{d:`M${f(x2)} ${f(y2)}l${f(Math.cos(b2)*l2)} ${f(Math.sin(b2)*l2)}`,'stroke-width':3},dg);
+    }
+  }
+  const A=o.axon||280;
+  const ax=el('path',{d:`M25 0C${A*.35} -28 ${A*.65} 28 ${A} 0`,stroke:NEU,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);
+  for(const k of[-1,0,1]){el('path',{d:`M${A} 0l40 ${k*30}`,stroke:NEU,'stroke-width':4,'stroke-linecap':'round'},g);el('circle',{cx:A+40,cy:k*30,r:7,fill:NEU},g)}
+  el('circle',{r:34,fill:'url(#gN)'},g);
+  el('circle',{r:12,cx:-4,cy:-4,fill:'#9c2f5c',opacity:.55},g);
+  const imp=el('g',{},g);el('circle',{r:18,fill:IMP,opacity:.25},imp);el('circle',{r:7,fill:'#fff7c9'},imp);
+  const len=ax.getTotalLength();
+  return{g,pulse(t,v=1,on=true){if(!on){imp.style.display='none';return}imp.style.display='';const ph=(t*v*.6)%1,pt=ax.getPointAtLength(ph*len);set(imp,{transform:`translate(${f(pt.x)} ${f(pt.y)})`,opacity:f(Math.sin(ph*Math.PI))})}};
+}
+
+/* oligodendrocito: soma lila con brazos rectos; los brazos "a medida" (arms) llegan hasta un axón y los demás irradian */
+function makeOligo(p,seed,s=1){
+  const r=rng(seed*7+11),g=el('g',{},p),bg=el('g',{'stroke-linecap':'round',fill:'none'},g),N=9,Q=[];
+  for(let i=0;i<N;i++)Q.push({e:el('path',{},bg),tw:[el('line',{},bg),el('line',{},bg)],a:i/N*2*Math.PI+(r()-.5)*.6,len:.8+r()*.5,w:.6+r()*.8,ph:r()*6});
+  const soma=el('path',{},g),hi=el('ellipse',{fill:'#fff',opacity:.35},g),nuc=el('ellipse',{fill:'#000',opacity:.2},g);
+  return{g,update(o){
+    const t=o.t,ext=o.ext??1,wob=o.wob??1,col=o.color||OLI,R0=s*(19+11*(1-ext)),T=o.arms||[],nd=o.nd??5,extC=o.extC??ext;
+    g.setAttribute('transform',`translate(${f(o.x)} ${f(o.y)})`);
+    g.setAttribute('opacity',f(o.op??1));
+    set(bg,{stroke:col});
+    Q.forEach((q,i)=>{
+      const cu=i<T.length,df=!cu&&(i-T.length)<nd;
+      if(!cu&&!df){q.e.style.display='none';q.tw.forEach(w=>w.style.display='none');return}
+      const sw=Math.sin(t*q.w+q.ph);let ex,ey,a2=0;
+      if(cu){ex=(T[i][0]-o.x)*extC;ey=(T[i][1]-o.y)*extC;q.tw.forEach(w=>w.style.display='none')}
+      else{a2=q.a+wob*.22*sw;const L=R0*.8+70*s*q.len*ext;ex=Math.cos(a2)*L;ey=Math.sin(a2)*L}
+      const px=-ey,py=ex,pl=Math.hypot(px,py)||1,bw=wob*9*sw*(cu?.6:1);
+      set(q.e,{d:`M0 0Q${f(ex/2+px/pl*bw)} ${f(ey/2+py/pl*bw)} ${f(ex)} ${f(ey)}`,'stroke-width':f((cu?9:6.5)*s),stroke:col});q.e.style.display=ext<.03&&!cu?'none':'';
+      if(!cu)q.tw.forEach((w,j)=>{const k=j?1:-1,b=a2+k*.55,l=24*s*ext;set(w,{x1:f(ex),y1:f(ey),x2:f(ex+Math.cos(b)*l),y2:f(ey+Math.sin(b)*l),'stroke-width':f(3.4*s),stroke:col});w.style.display=ext<.03?'none':''});
+    });
+    const K=10,pts=[];
+    for(let k=0;k<K;k++){const a=k/K*2*Math.PI,rr=R0*(1+.07*Math.sin(t*1.4+k*1.9+seed)+(o.lump||0)*Math.sin(a*3+t*2));pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(pts[K-1],pts[0]),d=`M${f(m[0])} ${f(m[1])}`;
+    for(let k=0;k<K;k++){const mm=mid(pts[k],pts[(k+1)%K]);d+=`Q${f(pts[k][0])} ${f(pts[k][1])} ${f(mm[0])} ${f(mm[1])}`}
+    set(soma,{d:d+'Z',fill:col});
+    set(hi,{cx:f(-R0*.3),cy:f(-R0*.38),rx:f(R0*.34),ry:f(R0*.2)});
+    set(nuc,{cx:f(R0*.1),cy:f(R0*.12),rx:f(R0*.42),ry:f(R0*.3)});
+  }};
+}
+
+/* tramo de mielina (crema) que crece desde el centro; d = daño 0..1, th = grosor */
+function makeSheath(p,x,y,w,h=36){
+  const g=el('g',{transform:`translate(${x} ${y})`},p),k=el('g',{},g);
+  const body=el('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,fill:MYE},k);
+  for(const q of[-.2,.2])el('line',{x1:-w/2+h/2,x2:w/2-h/2,y1:h*q,y2:h*q,stroke:'#cdbf94','stroke-width':3,'stroke-linecap':'round'},k);
+  el('ellipse',{cx:0,cy:-h*.3,rx:w*.3,ry:h*.1,fill:'#fff',opacity:.5},k);
+  return{g,set(v,d=0,th=1){op(g,v);k.setAttribute('transform',`scale(${f(Math.max(.001,v))} ${f(Math.max(.05,th*(1-.35*d)))})`);body.setAttribute('fill',mix(MYE,'#8e836a',d))}};
+}
+const ghost=(p,x,y,w,h=36)=>el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:'none',stroke:MYE,'stroke-width':3,'stroke-dasharray':'8 10',opacity:.32},p);
+function pulseDot(p){const g=el('g',{},p);el('circle',{r:20,fill:IMP,opacity:.28},g);el('circle',{r:9,fill:'#fff7c9'},g);return{g,at(x,y,v=1){g.setAttribute('transform',`translate(${f(x)} ${f(y)})`);op(g,v)}}}
+const hop=(ph,W)=>{const n=W.length-1,u=clamp(ph,0,.9999)*n,k=Math.floor(u);return lerp(W[k],W[k+1],ease((u-k)*1.6))};
+const soma=(p,x,y,r=46)=>{el('circle',{cx:x,cy:y,r,fill:'url(#gN)'},p);el('circle',{cx:x-5,cy:y-5,r:r*.32,fill:'#9c2f5c',opacity:.55},p)};
+
+/* ---------- escenas ---------- */
+const SC=[
+{name:'Título',para:-1,segs:[{d:5}],tail:0,build(g){
+  el('circle',{cx:430,cy:450,r:340,fill:'url(#gMint)'},g);
+  const m=makeOligo(g,1,2.1),t1=txt(g,690,440,'Oligodendrocitos',88,'#f1ebff','start',900),t2=txt(g,694,515,'Los aislantes del cerebro',46,OLI,'start',800);
+  return lt=>{m.update({t:lt,x:430,y:450,ext:ease(lt/2.2),nd:7});op(t1,ease((lt-.8)/1));op(t2,ease((lt-1.3)/1))};
+}},
+{name:'Qué son',para:0,segs:[
+  'Los oligodendrocitos son las células encargadas de aislar, alimentar y renovar los cables de nuestro cerebro.',
+  'Aunque viven junto a las neuronas, no son neuronas.',
+  'Las neuronas envían impulsos eléctricos por una prolongación larga llamada axón, que funciona como un cable y lleva la señal de un lugar a otro.',
+  'Los oligodendrocitos, en cambio, nacen de células precursoras del propio tejido nervioso y se quedan toda la vida junto a los axones.',
+  'No transmiten señales eléctricas, pero tienen una ventaja única: estiran varios brazos y con cada uno envuelven un tramo de axón con una capa grasa llamada mielina,',
+  'actuando como el plástico que recubre un cable eléctrico.'],
+ build(g){
+  const n=makeNeuron(g,{x:330,y:440,s:1.15,seed:5,axon:300});
+  const AX=[430,430,650,650],SX=[1000,1260,1000,1260],axg=el('g',{},g);
+  [430,650].forEach(y=>line(axg,760,y,1500,y));
+  const sh=SX.map((x,i)=>makeSheath(g,x,AX[i],190)),dots=[430,650].map(()=>pulseDot(g));
+  const trail=el('path',{d:'M1520 120Q1545 270 1410 255',fill:'none',stroke:OLI,'stroke-width':4,'stroke-dasharray':'3 14','stroke-linecap':'round'},g),tl=trail.getTotalLength();
+  const badge=txt(g,1560,95,'Células precursoras',32,'#cdbbff','end',800);
+  const m1=makeOligo(g,2,1.4),m2=makeOligo(g,4,.9);
+  const cab=el('g',{},g);line(cab,70,100,500,100,'#e0a458',12);el('rect',{x:150,y:77,width:330,height:46,rx:23,fill:MYE},cab);el('line',{x1:175,x2:455,y1:90,y2:90,stroke:'#cdbf94','stroke-width':3,'stroke-linecap':'round'},cab);
+  const lN=txt(g,330,250,'Neurona',46,NEU),lO=txt(g,1130,300,'Oligodendrocito',46,OLI),lAx=txt(g,520,555,'axón',34,NEU),lI=txt(g,560,330,'impulso eléctrico',32,IMP),lM=txt(g,1130,385,'mielina',34,MYE),lC=txt(g,290,175,'como el plástico de un cable',32,MYE);
+  return(lt,A)=>{
+    n.g.setAttribute('opacity',f(1-.45*ease(A.st(3)/.8)));
+    n.pulse(lt,1.3,A.i===2||A.i===4);
+    op(lN,ease(A.st(1)/.6));op(lO,ease(A.st(1)/.6));op(lAx,win(A,2));op(lI,win(A,2));
+    op(badge,win(A,3));op(trail,win(A,3)*.8);
+    const p=clamp(A.st(3)/(A.d(3)*.6)),pt=trail.getPointAtLength(tl*p);
+    m2.update({t:lt,x:pt.x,y:pt.y,ext:ease((A.st(3)-A.d(3)*.6)/1.2),op:ease(A.st(3)/.3),nd:5});
+    const T=SX.map((x,i)=>[x,AX[i]+(i<2?22:-22)]);
+    m1.update({t:lt,x:1130,y:540,arms:T,nd:0,ext:.55+.15*Math.sin(lt),extC:ease((A.st(4)-.2)/1.6),wob:1+1.2*win(A,4),op:1-.5*win(A,2)});
+    sh.forEach((s,k)=>s.set(ease((A.st(4)-1.2-.6*k)/1.2)));
+    dots.forEach((d,k)=>{const ph=(lt*.45+k*.31)%1;d.at(760+740*ph,[430,650][k],ease(A.st(5)/.5)*Math.sin(ph*Math.PI))});
+    op(lM,ease((A.st(4)-1.6)/.6));
+    op(cab,ease(A.st(5)/.6));op(lC,ease(A.st(5)/.6));
+  };
+}},
+{name:'Aislar',para:1,segs:[
+  'Su trabajo consiste en tres tareas clave.',
+  'Primero, aíslan los axones con mielina, y así el impulso eléctrico viaja hasta cien veces más rápido: en lugar de recorrer todo el cable, salta de un hueco a otro.'],
+ build(g){
+  const cards=el('g',{},g);
+  ['Aislar','Alimentar','Renovar'].forEach((s,i)=>{const cx=400+i*400;el('rect',{x:cx-160,y:200,width:320,height:400,rx:28,fill:'#10173a',stroke:'#2b3670','stroke-width':3},cards);txt(cards,cx,280,String(i+1),64,IMP,'middle',900);txt(cards,cx,560,s,54,WHITE,'middle',900)});
+  line(cards,300,420,500,420);el('rect',{x:335,y:400,width:130,height:40,rx:20,fill:MYE},cards);line(cards,350,413,450,413,'#cdbf94',3);
+  line(cards,1060,420,1340,420);
+  el('path',{d:'M1200 365q-34 42 0 60q34 -18 0 -60z',fill:CYAN},cards);for(const x of[1100,1300])el('circle',{cx:x,cy:420,r:11,fill:CYAN},cards);
+  for(const[a0,a1]of[[200,340],[20,160]]){const r0=a0*Math.PI/180,r1=a1*Math.PI/180;el('path',{d:`M${f(800+48*Math.cos(r0))} ${f(420+48*Math.sin(r0))}A48 48 0 0 1 ${f(800+48*Math.cos(r1))} ${f(420+48*Math.sin(r1))}`,fill:'none',stroke:OLI,'stroke-width':9,'stroke-linecap':'round'},cards);
+    const ex=800+48*Math.cos(r1),ey=420+48*Math.sin(r1),tx=-Math.sin(r1),ty=Math.cos(r1);
+    el('path',{d:`M${f(ex+tx*20)} ${f(ey+ty*20)}L${f(ex-ty*18-tx*4)} ${f(ey+tx*18-ty*4)}L${f(ex+ty*18-tx*4)} ${f(ey-tx*18-ty*4)}Z`,fill:OLI},cards)}
+  const sg=el('g',{},g),WP=[100,435,705,975,1245,1500],SXs=[300,570,840,1110,1380];
+  line(sg,100,290,1500,290,'#d98fb0',6);line(sg,100,620,1500,620);
+  const sh=SXs.map(x=>makeSheath(sg,x,620,240));
+  const m=makeOligo(sg,3,1.3),dS=pulseDot(sg),dF=pulseDot(sg);
+  const lT=txt(sg,800,225,'sin mielina: señal lenta',36,'#c9cfe6'),lB=txt(sg,800,710,'con mielina: señal rápida',36,OLI),lR=txt(sg,975,555,'nodo de Ranvier',30,MYE),tick=line(sg,975,566,975,598,MYE,3);
+  const chip=txt(sg,70,90,'1 · Aislar',44,OLI,'start',900);
+  return(lt,A)=>{
+    op(cards,A.i===0?ease(A.st(0)/.5):1-ease(A.st(1)/.5));
+    op(sg,ease(A.st(1)/.8));if(A.i===0)return;
+    const st=A.st(1);
+    m.update({t:lt,x:840,y:440,arms:[[570,600],[840,600],[1110,600]],nd:0,extC:ease((st-.4)/1.2),ext:1});
+    const p1=(st*.1)%1;dS.at(100+1400*p1,290,Math.sin(Math.PI*p1));
+    const p2=(st/3.4)%1;dF.at(hop(p2,WP),620,Math.sin(Math.PI*Math.min(1,p2*1.04)));
+    op(lT,ease((st-.6)/.5));op(lB,ease((st-1.4)/.5));op(lR,ease((st-3)/.5));op(tick,ease((st-3)/.5));
+    op(chip,1);
+  };
+}},
+{name:'Alimentar',para:1,segs:[
+  'Segundo, alimentan a los axones: toman glucosa de la sangre y les pasan energía en forma de lactato, un combustible que los cables necesitan para seguir trabajando, sobre todo los más largos.',
+  'Gracias a este apoyo, las neuronas conservan sus cables sanos durante toda la vida.'],
+ build(g){
+  el('path',{d:'M-20 215Q800 130 1620 215',fill:'none',stroke:'#7a2638','stroke-width':64},g);el('path',{d:'M-20 215Q800 130 1620 215',fill:'none',stroke:'#d4506a','stroke-width':44,opacity:.9},g);
+  line(g,110,650,1500,650);soma(g,110,650);
+  for(const a of[150,180,210])line(g,110,650,110+Math.cos(a*Math.PI/180)*90,650+Math.sin(a*Math.PI/180)*90,NEU,8);
+  const sh=[570,800,1030].map(x=>makeSheath(g,x,650,220)),m=makeOligo(g,6,1.35);
+  const gl=[...Array(5)].map(()=>el('circle',{r:11,fill:AMB},g)),lc=[...Array(5)].map(()=>el('circle',{r:9,fill:CYAN},g)),ac=[...Array(5)].map(()=>el('circle',{r:9,fill:CYAN},g));
+  const lV=txt(g,1360,290,'vaso sanguíneo',32,'#ff9a8f'),lG=txt(g,850,285,'glucosa',34,AMB,'start'),lL=txt(g,830,525,'lactato: energía',34,CYAN,'start'),lA=txt(g,1380,620,'axón',34,NEU),lH=txt(g,1300,545,'axón sano y activo',36,IMP);
+  const chip=txt(g,70,90,'2 · Alimentar',44,OLI,'start',900);
+  return(lt,A)=>{
+    const st=A.st(0);
+    m.update({t:lt,x:800,y:420,arms:[[800,632]],nd:5,extC:1,ext:.8});
+    sh.forEach(s=>s.set(1));
+    gl.forEach((c,k)=>{const ph=(lt*.33+k*.2)%1,v=ease((st-.4)/.8);set(c,{cx:f(800+14*Math.sin(ph*6+k)),cy:f(lerp(176,385,ph))});op(c,v*Math.sin(Math.PI*ph))});
+    lc.forEach((c,k)=>{const ph=(lt*.4+k*.2)%1,v=ease((st-2)/.8);set(c,{cx:f(800+6*Math.sin(ph*9+k)),cy:f(lerp(440,630,ph))});op(c,v*Math.sin(Math.PI*ph))});
+    ac.forEach((c,k)=>{const ph=(lt*.28+k*.2)%1,v=ease((st-3.2)/.8);set(c,{cx:f(lerp(800,1450,ph)),cy:650});op(c,v*Math.sin(Math.PI*ph))});
+    op(lV,ease((st-.2)/.5));op(lG,ease((st-.8)/.5));op(lL,ease((st-2.4)/.5));op(lA,ease((st-4)/.5));op(lH,A.i===1?ease(A.st(1)/.6):0);
+    op(chip,1);
+  };
+}},
+{name:'Renovar',para:1,segs:[
+  'Y tercero, se renuevan: en el cerebro adulto quedan células precursoras que se transforman en nuevos oligodendrocitos cuando hacen falta, y así reparan la mielina dañada.',
+  'También forman mielina nueva cuando aprendemos una habilidad, como tocar un instrumento o ir en bicicleta.'],
+ build(g){
+  const Y=520;line(g,100,Y,1500,Y);soma(g,100,Y);for(const a of[150,180,210])line(g,100,Y,100+Math.cos(a*Math.PI/180)*80,Y+Math.sin(a*Math.PI/180)*80,NEU,8);
+  [250,475,1250,1470].forEach(x=>makeSheath(g,x,Y,210));
+  const NX=[675,860,1045],gh=NX.map(x=>ghost(g,x,Y,170)),ns=NX.map(x=>makeSheath(g,x,Y,170)),dots=[0,1,2].map(()=>pulseDot(g));
+  const m=makeOligo(g,8,1.35),lP=txt(g,0,0,'célula precursora',36,'#cdbbff'),lO=txt(g,0,0,'oligodendrocito nuevo',36,OLI),lD=txt(g,860,605,'mielina dañada',34,'#ff9a8f'),lN=txt(g,860,605,'mielina nueva',34,MYE),lA=txt(g,1230,420,'más actividad, más mielina',38,IMP);
+  const chip=txt(g,70,90,'3 · Renovar',44,OLI,'start',900);
+  return(lt,A)=>{
+    const st=A.st(0),mv=ease(st/4),x=lerp(380,860,mv),y=lerp(190,270,mv),ext=A.i===1?1:.05+.95*ease((st-4)/2);
+    m.update({t:lt,x,y,ext,arms:[[675,Y-20],[860,Y-20],[1045,Y-20]],nd:A.i===1||st>5?4:0,extC:ease((st-6.5)/1.5),wob:1.4,lump:.04*(1-ext)});
+    ns.forEach((s,k)=>s.set(ease((st-8.5-k*1.0)/1.2)));
+    gh.forEach(h=>op(h,.32));
+    const v=ease((st-.6)/.5)*(1-ease((st-4.6)/.5));set(lP,{x:f(x),y:f(y-70)});op(lP,v);
+    set(lO,{x:f(x),y:f(y-95)});op(lO,ease((st-6.4)/.6));
+    op(lD,ease((st-.5)/.5)*(1-ease((st-9)/.6)));op(lN,ease((st-9.6)/.6));
+    const sp=.22+.3*ease(A.st(1)/2);dots.forEach((d,k)=>{const ph=(lt*sp+k*.33)%1;d.at(100+1400*ph,Y,ease((st-1)/1)*Math.sin(Math.PI*ph))});
+    op(lA,A.i===1?ease(A.st(1)/.6):0);
+    op(chip,1);
+  };
+}},
+{name:'Enfermedades',para:2,segs:[
+  'Si estas células fallan o mueren, la mielina se pierde y las señales del cerebro se vuelven lentas o se interrumpen.',
+  'En la esclerosis múltiple, el sistema inmunitario ataca por error la mielina y a los propios oligodendrocitos, y los impulsos viajan más lento o se pierden.',
+  'En las leucodistrofias, enfermedades genéticas poco comunes, la mielina no se forma bien o se va deteriorando desde la infancia.',
+  'En los bebés prematuros, la falta de oxígeno puede dañar a las células precursoras y dificultar que se forme la mielina.',
+  'Y con la edad, la mielina se adelgaza y la reparación se vuelve más lenta, lo que contribuye a que pensemos y nos movamos más despacio.'],
+ build(g){
+  const G=[0,1,2,3,4].map(()=>el('g',{},g)),D=[];
+  /* 0 mielina que se pierde */
+  {const Ys=[300,460,620],cx=k=>245+218*k,pres=[[1,1,1,1,1,1],[1,1,.45,1,.35,.7],[1,.25,0,0,0,0]],dm=[[0,0,0,0,0,0],[0,0,1,0,1,.6],[0,.9,0,0,0,0]];
+   txt(G[0],800,110,'Cuando la mielina se pierde',52,WHITE,'middle',900);
+   const rows=Ys.map(y=>{line(G[0],110,y,1500,y);return[...Array(6)].map((_,k)=>{ghost(G[0],cx(k),y,190);return makeSheath(G[0],cx(k),y,190)})});
+   const dots=Ys.map(()=>pulseDot(G[0])),WPA=[110,354,572,790,1008,1226,1500];
+   const lb=[txt(G[0],800,Ys[0]-48,'Mielina completa: señal rápida',36,OLI),txt(G[0],800,Ys[1]-48,'Mielina dañada: señal lenta',36,'#f3cf86'),txt(G[0],800,Ys[2]-48,'Casi sin mielina: la señal se pierde',36,'#ff9a8f')];
+   D[0]=(st,p)=>{
+     rows.forEach((row,r)=>row.forEach((s,k)=>{const e=r?ease((st-1-r*1.2-k*.1)/1):0;s.set(lerp(1,pres[r][k],e),dm[r][k]*e)}));
+     lb.forEach((l,r)=>op(l,ease((st-.3-r*1.2)/.6)));
+     const pa=(st/2.4)%1;dots[0].at(hop(pa,WPA),Ys[0],Math.sin(Math.PI*Math.min(1,pa*1.04)));
+     const pb=(st/7)%1;dots[1].at(110+1390*pb,Ys[1],Math.sin(Math.PI*pb));
+     const pc=(st/6)%1,xc=110+1390*pc;dots[2].at(xc,Ys[2],(1-ease((xc-420)/90))*Math.sin(Math.PI*Math.min(1,pc*6)));
+   }}
+  /* 1 esclerosis múltiple */
+  {txt(G[1],800,110,'Esclerosis múltiple',56,WHITE,'middle',900);
+   for(const a of[140,180,220]){const r=a*Math.PI/180;el('path',{d:`M150 450l${f(Math.cos(r)*110)} ${f(Math.sin(r)*110)}`,stroke:NEU,'stroke-width':9,'stroke-linecap':'round'},G[1])}
+   el('path',{d:'M150 450L1600 450',stroke:NEU,'stroke-width':12},G[1]);el('circle',{cx:150,cy:450,r:52,fill:'url(#gN)'},G[1]);
+   const seg=[...Array(8)].map((_,k)=>{const x=250+k*150;return{x,e:el('rect',{x,y:426,width:125,height:48,rx:24,fill:MYE},G[1]),o:el('rect',{x,y:426,width:125,height:48,rx:24,fill:'none',stroke:MYE,'stroke-width':3,'stroke-dasharray':'8 10',opacity:0},G[1])}});
+   const dmg={2:.22,3:.36,5:.5,6:.64};
+   const imp=el('g',{},G[1]);el('circle',{r:20,fill:IMP,opacity:.3},imp);el('circle',{r:9,fill:'#fff7c9'},imp);
+   const lym=[[2,-1],[5,-1],[6,1]].map(([k,s])=>{const lg=el('g',{},G[1]);el('circle',{r:24,fill:'#6aa8ff'},lg);el('circle',{r:13,cx:3,cy:-2,fill:'#2b5fb8'},lg);return{k,s,lg}});
+   const oa=makeOligo(G[1],40,.9),ob=makeOligo(G[1],41,.9);
+   txt(G[1],312,525,'mielina',32,MYE);const lC=txt(G[1],1250,215,'células de defensa',32,BLUE),lO=txt(G[1],500,175,'oligodendrocito',32,OLI);
+   D[1]=(st,p)=>{
+     seg.forEach((s,k)=>{const tk=dmg[k];const e=tk==null?0:ease((p-tk)/.08);s.e.setAttribute('opacity',f(1-.85*e));s.o.setAttribute('opacity',f(e))});
+     const costs=[.35,...seg.map((s,k)=>dmg[k]!=null&&p>dmg[k]?.75:.12),.3],tot=costs.reduce((a,b)=>a+b),ph=(st%(tot+.4))-.4;
+     let acc=0,x=150;if(ph>0){x=1600;for(let k=0;k<costs.length;k++){if(ph<acc+costs[k]){const xs=[150,...seg.map(s=>s.x),1450,1600];x=lerp(xs[k],xs[k+1],(ph-acc)/costs[k]);break}acc+=costs[k]}}
+     imp.setAttribute('transform',`translate(${f(x)} 450)`);op(imp,ph>0&&x<1580?1:0);
+     lym.forEach(({k,s,lg},i)=>{const a=ease((p-dmg[k]+.14)/.14),tx=seg[k].x+62,ty=450+s*75;lg.setAttribute('transform',`translate(${f(lerp(tx+(i-1)*120,tx,a))} ${f(lerp(450+s*420,ty,a))})`)});
+     oa.update({t:st,x:500,y:270,arms:[[500,424],[400,424]],nd:3,ext:.9-.35*ease(p),extC:1-.4*ease(p),color:mix(OLI,GRAY,.85*ease((p-.2)/.5)),wob:1.4});
+     ob.update({t:st,x:1000,y:640,arms:[[1000,476],[1100,476]],nd:3,ext:.9-.35*ease(p),extC:1-.4*ease(p),color:mix(OLI,GRAY,.85*ease((p-.3)/.5)),wob:1.4});
+     op(lC,ease((p-.1)/.1));op(lO,ease(p/.1)*(1-ease((p-.3)/.1)));
+   }}
+  /* 2 leucodistrofias */
+  {txt(G[2],800,110,'Leucodistrofias',56,WHITE,'middle',900);
+   const s1=el('path',{fill:'none',stroke:'#c9d3ff','stroke-width':8,'stroke-linecap':'round'},G[2]),s2=el('path',{fill:'none',stroke:'#9fb0ff','stroke-width':8,'stroke-linecap':'round'},G[2]);
+   const rungs=[...Array(13)].map((_,k)=>el('line',{stroke:k===6?RED:'#7f8fd6','stroke-width':k===6?9:4,'stroke-linecap':'round'},G[2]));
+   line(G[2],620,540,1500,540);const sh=[...Array(6)].map((_,k)=>{ghost(G[2],720+k*140,540,120);return makeSheath(G[2],720+k*140,540,120)});
+   const m=makeOligo(G[2],43,1.3);txt(G[2],330,700,'gen alterado',30,'#ff9a8f');const lP=txt(G[2],1100,630,'poca mielina',34,'#f3cf86');
+   D[2]=(st,p)=>{
+     const X=(y,o)=>330+70*Math.sin(y*.02+st*1.2+o);let a='',b='';for(let y=190;y<=650;y+=10){a+=(y===190?'M':'L')+f(X(y,0))+' '+y;b+=(y===190?'M':'L')+f(X(y,Math.PI))+' '+y}
+     s1.setAttribute('d',a);s2.setAttribute('d',b);rungs.forEach((l,k)=>{const y=200+k*36;set(l,{x1:f(X(y,0)),y1:y,x2:f(X(y,Math.PI)),y2:y})});
+     const e=ease(p);sh.forEach((s,k)=>s.set(1-ease(p*1.6-k*.12)*.9,.8*ease(p*1.6-k*.12),1-.3*ease(p)));
+     m.update({t:st,x:1060,y:310,arms:[[790,522],[1060,522],[1330,522]],nd:2,ext:1-.35*e,extC:.9-.45*e,color:mix(OLI,GRAY,.7*e),wob:1-.5*e,op:1-.3*e*(.5+.5*Math.sin(st*11))});
+     op(lP,ease((p-.35)/.1));
+   }}
+  /* 3 prematuros */
+  {txt(G[3],800,110,'Bebés prematuros',56,WHITE,'middle',900);
+   const PX=[...Array(6)].map((_,i)=>340+i*184),ms=PX.map((x,i)=>makeOligo(G[3],50+i,.9));
+   const bub=[...Array(10)].map((_,i)=>({e:el('circle',{r:11+i%3*3,fill:'none',stroke:CYAN,'stroke-width':4},G[3]),y:200+(i*37)%260,s:.5+(i%4)*.12}));
+   line(G[3],150,580,1450,580);const gs=[...Array(5)].map((_,k)=>ghost(G[3],310+k*245,580,205));
+   const lO=txt(G[3],800,215,'oxígeno',34,CYAN),lF=txt(G[3],800,215,'falta de oxígeno',34,'#ff9a8f'),lP=txt(G[3],800,425,'células precursoras',34,'#cdbbff'),lS=txt(G[3],800,665,'mielina que no llega a formarse',34,MYE);
+   D[3]=(st,p)=>{
+     bub.forEach((b,i)=>{const ph=(st*b.s*.12+i*.1)%1,x=lerp(100,1500,ph);set(b.e,{cx:f(x),cy:f(b.y+14*Math.sin(st*1.5+i))});op(b.e,.8*(1-ease(p*1.5-ph*.4))*Math.sin(Math.PI*ph))});
+     ms.forEach((m,i)=>{const e=ease(p*1.6-i*.1);m.update({t:st,x:PX[i],y:330,ext:.2-.1*e,nd:4,color:mix(OLI,GRAY,e),wob:1.1-.7*e,op:1-.4*e})});
+     gs.forEach(h=>op(h,ease(p*3)*.4));
+     op(lO,1-ease((p-.3)/.15));op(lF,ease((p-.3)/.15));op(lP,ease((st-.6)/.5));op(lS,ease((p-.55)/.15));
+   }}
+  /* 4 envejecimiento */
+  {txt(G[4],800,110,'Con la edad',56,WHITE,'middle',900);
+   const Y=560,cx=k=>245+218*k;line(G[4],110,Y,1500,Y);const sh=[...Array(6)].map((_,k)=>makeSheath(G[4],cx(k),Y,190,40)),dot=pulseDot(G[4]);
+   const clk=el('g',{transform:'translate(1300 300)'},G[4]);el('circle',{r:70,fill:'#10173a',stroke:WHITE,'stroke-width':8},clk);for(let k=0;k<12;k++){const a=k*Math.PI/6;line(clk,Math.cos(a)*56,Math.sin(a)*56,Math.cos(a)*62,Math.sin(a)*62,WHITE,4)}
+   const hm=line(clk,0,0,0,-52,WHITE,6),hh=line(clk,0,0,0,-34,IMP,8);el('circle',{r:7,fill:WHITE},clk);
+   const m=makeOligo(G[4],60,1.3),lM=txt(G[4],800,650,'mielina más delgada',36,'#f3cf86'),lR=txt(G[4],800,195,'reparación más lenta',36,'#cdbbff');
+   D[4]=(st,p)=>{
+     const e=ease(p);sh.forEach((s,k)=>s.set(1,.9*e*(.6+.1*k%.4),1-.5*e));
+     const ph=(st/(3+4*e))%1;dot.at(110+1390*ph,Y,Math.sin(Math.PI*ph));
+     m.update({t:st,x:800,y:350,arms:[[580,540],[800,540],[1020,540]],nd:2,ext:1-.3*e,extC:1-.35*e,color:mix(OLI,GRAY,.55*e),wob:1-.5*e});
+     set(hm,{transform:`rotate(${f(st*95)})`});set(hh,{transform:`rotate(${f(st*8)})`});
+     op(lM,ease((p-.2)/.15));op(lR,ease((p-.45)/.15));
+   }}
+  return(lt,A)=>{G.forEach((gg,j)=>{const v=j===A.n-1?ease(A.st(j)/.5):win(A,j);op(gg,v);if(v>0)D[j](A.st(j),A.sp(j),A.d(j))})};
+}},
+{name:'Maduración',para:3,segs:[
+  'Por último, estas células también cambian de forma a lo largo de su vida.',
+  'Al principio son precursoras: células pequeñas con ramas finas que exploran su entorno, como ves aquí, en busca de axones sin recubrir.',
+  'Cuando encuentran uno, maduran: extienden sus brazos y los enrollan en espiral alrededor del axón, capa tras capa, hasta formar la mielina.'],
+ build(g){
+  const cg=el('g',{},g),CX=1200,CY=450;
+  const pts=[];for(let th=0;th<=8*Math.PI+.01;th+=.12){const rr=64+th/(2*Math.PI)*14;pts.push((pts.length?'L':'M')+f(CX+rr*Math.cos(th+Math.PI))+' '+f(CY+rr*Math.sin(th+Math.PI)))}
+  el('circle',{cx:CX,cy:CY,r:52,fill:'url(#gN)'},cg);el('circle',{cx:CX-6,cy:CY-6,r:16,fill:'#9c2f5c',opacity:.45},cg);
+  const sp=el('path',{d:pts.join(''),fill:'none',stroke:MYE,'stroke-width':11,'stroke-linecap':'round','stroke-linejoin':'round'},cg),SL=sp.getTotalLength();
+  const lM=txt(cg,CX,255,'capas de mielina',36,MYE),lX=txt(cg,CX,660,'axón visto de frente',32,NEU);
+  const m=makeOligo(g,70,1.7),l1=txt(g,560,170,'Forma de precursora: explorando',44,OLI),l2=txt(g,560,170,'Forma madura: aislando',44,OLI);
+  return(lt,A)=>{
+    let ext=1,arms=[],extC=0,nd=6;
+    if(A.i===0)ext=1-.7*Math.sin(Math.PI*A.sp(0));
+    if(A.i===1){ext=.2;nd=5}
+    const st=A.st(2),D=A.d(2);let vis=0;
+    if(A.i===2){ext=.2+.8*ease(st/2);arms=[[CX-66,CY]];extC=ease((st-1.6)/2.2);vis=ease((st-1.4)/.6)}
+    m.update({t:lt,x:560,y:450,ext,arms,extC,nd,wob:1.3,lump:.05*(1-ext)});
+    op(cg,vis);const w=A.i===2?ease((st-3.8)/(D-5)):0;sp.setAttribute('stroke-dasharray',`${f(SL*w)} 99999`);
+    op(l1,A.i===1?ease(A.st(1)/.6):A.i===2?1-ease(st/.5):0);op(l2,A.i===2?ease((st-1.2)/.6):0);
+  };
+}},
+{name:'Cierre',para:3,tail:4,segs:['Sin estos aislantes incansables, las señales de nuestro cerebro viajarían lentas y no podríamos pensar ni movernos con rapidez.'],
+ build(g){
+  const net=el('g',{},g),ns=[[230,250,25,61],[1370,220,155,62],[330,650,-25,63],[1280,640,205,64]].map(([x,y,rot,seed])=>makeNeuron(net,{x,y,rot,seed,s:.8,axon:240}));
+  const gp=[[640,280],[980,260],[800,520],[500,470],[1110,480]],ms=gp.map((_,i)=>makeOligo(net,80+i,.75));
+  const t1=txt(g,800,430,'Oligodendrocitos',96,'#f1ebff','middle',900),t2=txt(g,800,505,'los aislantes del cerebro',46,OLI);
+  return(lt,A)=>{
+    ns.forEach((n,i)=>n.pulse(lt+i*.3,.8));ms.forEach((m,i)=>m.update({t:lt+i,x:gp[i][0]+10*Math.sin(lt*.5+i),y:gp[i][1]}));
+    const e=ease((lt-A.d(0)+.2)/1);op(net,1-.7*e);op(t1,e);op(t2,ease((lt-A.d(0)+.2-.4)/1));
+  };
+}}
+];
+
+/* ---------- motor de tiempo ---------- */
+const svg=document.getElementById('svg'),root=document.getElementById('scenes'),cap=document.getElementById('cap');
+const dust=document.getElementById('dust'),dr=rng(99),motes=[...Array(60)].map(()=>({x:dr()*1640,y:dr()*900,r:1+dr()*3,v:4+dr()*10,ph:dr()*6}));
+motes.forEach(m=>m.e=el('circle',{r:f(m.r),fill:'#9fb0ff',opacity:f(.1+m.r*.03)},dust));
+const drawDust=t=>{for(const m of motes)set(m.e,{cx:f((m.x+t*m.v)%1640-20),cy:f(m.y+Math.sin(t*.3+m.ph)*14)})};
+SC.forEach(sc=>{sc.g=el('g',{},root);sc.draw=sc.build(sc.g)});
+
+let WPS=2.35,TL=[],TOTAL=0,t=3.2,playing=false,last=null,dirty=true,showCaps=true;
+const segDur=s=>typeof s==='object'?s.d:Math.max(2.4,s.trim().split(/\s+/).length/WPS+.7);
+function layout(){TOTAL=0;TL=SC.map(sc=>{const ds=sc.segs.map(segDur),starts=[];let a=0;ds.forEach(d=>{starts.push(a);a+=d});const o={sc,start:TOTAL,D:a+(sc.tail??.6),ds,starts,spoken:a};TOTAL+=o.D;return o})}
+layout();
+
+const chips=document.getElementById('chips');
+chips.innerHTML=SC.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s.name}</button>`).join('');
+const chipEls=[...chips.children];
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=TL[+b.dataset.i].start+.01;dirty=true});
+
+function sceneAt(x){let k=TL.findIndex(o=>x<o.start+o.D);return k<0?TL.length-1:k}
+function render(x){
+  drawDust(x);
+  const k=sceneAt(x),o=TL[k],lt=x-o.start;
+  TL.forEach((q,i)=>{q.sc.g.style.display=i===k?'':'none'});
+  let si=0;o.starts.forEach((s,i)=>{if(lt>=s)si=i});
+  const A={i:si,n:o.ds.length,st:i=>lt-o.starts[i],d:i=>o.ds[i],sp:i=>clamp((lt-o.starts[i])/o.ds[i])};
+  const fin=k===TL.length-1?1:clamp((o.D-lt)/.5);
+  o.sc.g.setAttribute('opacity',f(Math.min(k===0?1:clamp(lt/.5),fin)));
+  o.sc.draw(lt,A);
+  const s=o.sc.segs[si];cap.textContent=showCaps&&typeof s==='string'&&lt<o.spoken?s:'';
+  chipEls.forEach((c,i)=>c.classList.toggle('on',i===k));
+}
+window.renderAt=x=>{t=x;render(x)};window.getTotal=()=>TOTAL;window.getSegs=()=>TL.flatMap(o=>o.starts.map((s,i)=>[o.start+s,o.ds[i]]));
+window.setCaptions=v=>{showCaps=v;dirty=true};
+
+const playB=document.getElementById('play'),seek=document.getElementById('seek'),time=document.getElementById('time'),stage=document.getElementById('stage');
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const updBtn=()=>{playB.textContent=playing?'Pausa':'Reproducir'};
+const toggle=()=>{if(!playing&&t>=TOTAL-.05)t=0;playing=!playing;last=null;updBtn()};
+playB.addEventListener('click',toggle);
+seek.addEventListener('input',()=>{t=seek.value/1000*TOTAL;dirty=true});
+document.getElementById('speed').addEventListener('change',e=>{const fr=t/TOTAL;WPS=+e.target.value;layout();t=fr*TOTAL;dirty=true});
+const capsB=document.getElementById('caps');capsB.addEventListener('change',()=>{showCaps=capsB.checked;dirty=true});
+const fsB=document.getElementById('fs'),goFs=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
+fsB.addEventListener('click',goFs);
+let idle;stage.addEventListener('mousemove',()=>{stage.classList.remove('nocur');clearTimeout(idle);idle=setTimeout(()=>stage.classList.add('nocur'),1500)});
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.code==='Space'){if(tag==='BUTTON'||tag==='SELECT'||tag==='INPUT')return;e.preventDefault();toggle()}
+  else if(e.key==='Home'){t=0;dirty=true}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(tag==='INPUT')return;const k=sceneAt(t)+(e.key==='ArrowRight'?1:-1);if(TL[k]){t=TL[k].start+.01;dirty=true}}
+  else if(e.key==='c'||e.key==='C'){capsB.checked=!capsB.checked;showCaps=capsB.checked;dirty=true}
+  else if(e.key==='f'||e.key==='F')goFs();
+});
+
+document.getElementById('guion').innerHTML=[0,1,2,3].map(p=>'<p>'+SC.filter(s=>s.para===p).flatMap(s=>s.segs).join(' ')+'</p>').join('');
+
+function frame(ts){
+  if(playing){if(last!=null)t+=(ts-last)/1000;if(t>=TOTAL){t=TOTAL;playing=false;updBtn()}dirty=true}
+  last=ts;
+  if(dirty){render(t);seek.value=Math.round(t/TOTAL*1000);time.textContent=mmss(t)+' / '+mmss(TOTAL);dirty=false}
+  requestAnimationFrame(frame);
+}
+if(!window.__noLoop)requestAnimationFrame(frame);else render(t);
+}
+</script>
