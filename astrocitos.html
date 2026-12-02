@@ -216,8 +216,8 @@ const SC=[
     m1.update({t:lt,x:1130,y:560,arms:[[830,476],[830,546],[1440,560]],nd:8,ext:.85,extC:ease(A.st(4)/1.6),wob:1.1});
     op(lV,ease(A.st(4)/.6));op(ves,ease(A.st(4)/.6)*.2+.8*(A.i>=4?1:0));
     const w=ease(A.st(5)/.5);
-    rings.forEach((c,k)=>{const fr=(A.st(5)*.4+k/3)%1;set(c,{cx:1130,cy:190,r:f(40+fr*300)});op(c,w*(1-fr)*.55)});
-    rings2.forEach((c,k)=>{const fr=(A.st(5)*.4+k/3)%1,v=ease((A.st(5)-1.5)/.5);set(c,{cx:1130,cy:560,r:f(40+fr*300)});op(c,w*v*(1-fr)*.55)});
+    rings.forEach((c,k)=>{const fr=(Math.max(0,A.st(5))*.4+k/3)%1;set(c,{cx:1130,cy:190,r:f(40+fr*300)});op(c,w*(1-fr)*.55)});
+    rings2.forEach((c,k)=>{const fr=(Math.max(0,A.st(5))*.4+k/3)%1,v=ease((A.st(5)-1.5)/.5);set(c,{cx:1130,cy:560,r:f(40+fr*300)});op(c,w*v*(1-fr)*.55)});
     op(lC,w);
   };
 }},
