@@ -1,0 +1,389 @@
+<title>Células glías – Introducción</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: video divulgativo para todo público
+   IDEA un documental de microscopio: el cerebro visto por dentro, de noche (introducción general de la serie)
+   PICTURE escenario animado 16:9 con neuronas rosadas y las tres glías: microglía menta, oligodendrocito lila, astrocito naranja
+   COLOUR fondo azul noche, neurona rosa, glías en tres colores, dorado de acento, amarillo impulso, rojo alarma
+   TYPE Nunito 900 títulos + Nunito texto
+   LAYOUT escenario a todo el ancho arriba, controles debajo, guion y exportación al final; en móvil todo apilado */
+:root{color-scheme:dark;--bg:#070b1f;--panel:#10173a;--line:#26305e;--ink:#eef1ff;--mute:#a9b1d6;--glia:#ffe29a;--neu:#f59ac0;--imp:#ffe066}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 14px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+h1{font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--mute)}
+.stage{position:relative;aspect-ratio:16/9;background:#050818;border-radius:14px;overflow:hidden;container-type:inline-size;border:1px solid var(--line)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage text{font-family:Nunito,system-ui,sans-serif;paint-order:stroke;stroke:#050818;stroke-width:8px;stroke-linejoin:round}
+.cap{position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);width:max-content;max-width:84%;text-align:center;font-weight:700;font-size:2.1cqw;line-height:1.35;color:#fff;background:rgba(3,5,18,.74);padding:.4em .9em;border-radius:.5em}
+.cap:empty{display:none}
+.stage:fullscreen{border-radius:0;border:0;width:100vw;height:100vh;aspect-ratio:auto}
+.stage.nocur{cursor:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-block:14px 8px}
+button,select{font:700 15px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover,select:hover{border-color:var(--glia)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--glia);outline-offset:2px}
+#play{background:var(--glia);color:#2b1600;border-color:var(--glia);min-width:130px}
+#seek{flex:1 1 220px;accent-color:var(--glia);height:44px}
+.time{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+label.tg{display:flex;align-items:center;gap:6px;color:var(--mute);white-space:nowrap;min-height:44px}
+.scenes{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px}
+.scenes button{min-height:38px;padding:0 12px;font-size:14px;color:var(--mute)}
+.scenes button.on{color:#2b1600;background:var(--glia);border-color:var(--glia)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;padding-block:28px 56px;border-top:1px solid var(--line);margin-top:16px}
+h2{font-size:24px;font-weight:900;letter-spacing:-.01em;margin:0 0 12px}
+.guion p{margin:0 0 14px;max-width:68ch}
+.steps ol{padding-left:20px;margin:0}
+.steps li{margin-bottom:10px}
+kbd{font:800 14px Nunito,sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.note{color:var(--mute);font-size:14px}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cap{font-size:3cqw}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Células glías – Introducción</h1>
+    <p>Animación sincronizada con la narración. Espacio para reproducir o pausar.</p>
+  </header>
+  <div class="stage" id="stage">
+    <svg id="svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Introducción a las células glías">
+      <defs>
+        <radialGradient id="gBg" cx="50%" cy="42%" r="78%"><stop offset="0" stop-color="#17214f"/><stop offset="1" stop-color="#050818"/></radialGradient>
+        <radialGradient id="gN" cx="38%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd8e7"/><stop offset="1" stop-color="#df5d8e"/></radialGradient>
+        <radialGradient id="gRed" r="50%"><stop offset="0" stop-color="#ff5d4f" stop-opacity=".55"/><stop offset="1" stop-color="#ff5d4f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gMint" r="50%"><stop offset="0" stop-color="#ffa94d" stop-opacity=".32"/><stop offset="1" stop-color="#ffa94d" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#gBg)"/>
+      <g id="dust"></g>
+      <g id="scenes"></g>
+    </svg>
+    <div class="cap" id="cap"></div>
+  </div>
+  <div class="bar">
+    <button id="play" type="button">Reproducir</button>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición">
+    <span class="time" id="time">0:00 / 0:00</span>
+    <select id="speed" aria-label="Ritmo de narración">
+      <option value="2.1">Narración lenta</option>
+      <option value="2.35" selected>Narración normal</option>
+      <option value="2.6">Narración rápida</option>
+    </select>
+    <label class="tg"><input type="checkbox" id="caps" checked> Subtítulos</label>
+    <button id="fs" type="button">Pantalla completa</button>
+  </div>
+  <div class="scenes" id="chips"></div>
+
+  <div class="cols">
+    <section class="guion">
+      <h2>Guion revisado</h2>
+      <div id="guion"></div>
+    </section>
+    <section class="steps">
+      <h2>Convertirla en video</h2>
+      <ol>
+        <li>Pulsa <b>Pantalla completa</b> y luego <kbd>Inicio</kbd> para volver a 0:00.</li>
+        <li>Empieza a grabar la pantalla. Windows: <kbd>Win</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> (Xbox Game Bar) u OBS Studio. Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>5</kbd>, “Grabar pantalla completa”.</li>
+        <li>Pulsa <kbd>Espacio</kbd>. Al terminar, <kbd>Esc</kbd> y detén la grabación.</li>
+        <li>Graba tu voz leyendo el guion y únela en CapCut, Clipchamp o DaVinci Resolve. Exporta en MP4 1080p.</li>
+      </ol>
+      <p class="note">Atajos: <kbd>←</kbd> <kbd>→</kbd> cambian de escena, <kbd>C</kbd> subtítulos, <kbd>F</kbd> pantalla completa. Si tu voz va más lenta o rápida, cambia el ritmo de narración.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const set=(e,a)=>{for(const k in a)e.setAttribute(k,a[k])};
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x;
+const ease=x=>{x=clamp(x);return x*x*(3-2*x)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const f=n=>n.toFixed(1);
+const rng=s=>{s=(s*9301+49297)%233280+1;return()=>(s=s*16807%2147483647)/2147483647};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(lerp(v,B[i],t))).join(',')+')'};
+const MIC='#6fe3b4',GLIA=MIC,OLI='#b79cff',AST='#ffa94d',GOLD='#ffe29a',RED='#ff5d4f',GRAY='#8a93ad',NEU='#f59ac0',IMP='#ffe066',WHITE='#eef1ff',MYE='#f4efd9',CYAN='#7fd6ff',AMB='#ffb347',BLUE='#9cc3ff';
+const win=(A,i,fi=.5,fo=.5)=>Math.min(ease(A.st(i)/fi),ease((A.d(i)-A.st(i))/fo));
+const txt=(p,x,y,s,size=30,fill=WHITE,anchor='middle',w=800)=>{const e=el('text',{x,y,'font-size':size,fill,'text-anchor':anchor,'font-weight':w},p);e.textContent=s;return e};
+const op=(e,v)=>{e.setAttribute('opacity',f(clamp(v)));e.style.display=v<=0.001?'none':''};
+const line=(p,x1,y1,x2,y2,c=NEU,w=7)=>el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w,'stroke-linecap':'round'},p);
+
+/* ---------- personajes ---------- */
+function makeNeuron(p,o){
+  const r=rng(o.seed||3),s=o.s||1,g=el('g',{transform:`translate(${o.x} ${o.y}) rotate(${o.rot||0}) scale(${s})`},p);
+  const dg=el('g',{stroke:NEU,'stroke-linecap':'round',fill:'none'},g);
+  const n=o.dend||5;
+  for(let i=0;i<n;i++){
+    const a=(.4+i*(1.2/(n-1)))*Math.PI+(r()-.5)*.3,L=90+r()*50,ex=Math.cos(a)*L,ey=Math.sin(a)*L,b0=(r()-.5)*40;
+    el('path',{d:`M0 0Q${f(Math.cos(a)*L*.5-Math.sin(a)*b0)} ${f(Math.sin(a)*L*.5+Math.cos(a)*b0)} ${f(ex)} ${f(ey)}`,'stroke-width':10},dg);
+    for(const k of[-1,1]){
+      const b=a+k*(.45+r()*.3),l=38+r()*35,x2=ex+Math.cos(b)*l,y2=ey+Math.sin(b)*l,b2=b+k*.45,l2=16+r()*14;
+      el('path',{d:`M${f(ex)} ${f(ey)}L${f(x2)} ${f(y2)}`,'stroke-width':5},dg);
+      el('path',{d:`M${f(x2)} ${f(y2)}l${f(Math.cos(b2)*l2)} ${f(Math.sin(b2)*l2)}`,'stroke-width':3},dg);
+    }
+  }
+  const A=o.axon||280;
+  const ax=el('path',{d:`M25 0C${A*.35} -28 ${A*.65} 28 ${A} 0`,stroke:NEU,'stroke-width':7,fill:'none','stroke-linecap':'round'},g);
+  for(const k of[-1,0,1]){el('path',{d:`M${A} 0l40 ${k*30}`,stroke:NEU,'stroke-width':4,'stroke-linecap':'round'},g);el('circle',{cx:A+40,cy:k*30,r:7,fill:NEU},g)}
+  el('circle',{r:34,fill:'url(#gN)'},g);
+  el('circle',{r:12,cx:-4,cy:-4,fill:'#9c2f5c',opacity:.55},g);
+  const imp=el('g',{},g);el('circle',{r:18,fill:IMP,opacity:.25},imp);el('circle',{r:7,fill:'#fff7c9'},imp);
+  const len=ax.getTotalLength();
+  return{g,pulse(t,v=1,on=true){if(!on){imp.style.display='none';return}imp.style.display='';const ph=(t*v*.6)%1,pt=ax.getPointAtLength(ph*len);set(imp,{transform:`translate(${f(pt.x)} ${f(pt.y)})`,opacity:f(Math.sin(ph*Math.PI))})}};
+}
+function makeGlia(p,seed,s=1){
+  const r=rng(seed*7+11),g=el('g',{},p),bg=el('g',{'stroke-linecap':'round'},g),segs=[],n0=6+Math.floor(r()*3);
+  for(let i=0;i<n0;i++){
+    const i0=segs.length;segs.push({par:-1,off:i*2*Math.PI/n0+(r()-.5)*.5,len:.8+r()*.4,lv:0,ph:r()*6,w:.6+r()*.8});
+    for(const k of[-1,1]){
+      const i1=segs.length;segs.push({par:i0,off:k*(.35+r()*.35),len:.7+r()*.5,lv:1,ph:r()*6,w:.8+r()});
+      for(const m of[-1,1])segs.push({par:i1,off:m*(.3+r()*.4),len:.6+r()*.6,lv:2,ph:r()*6,w:1+r()*1.2});
+    }
+  }
+  segs.forEach(q=>{q.e=el('line',{'stroke-width':[6,3.6,2.2][q.lv]*s},bg);if(q.lv===2)q.tip=el('circle',{r:2.8*s},bg)});
+  const soma=el('path',{},g),hi=el('ellipse',{fill:'#fff',opacity:.35},g),nuc=el('ellipse',{fill:'#000',opacity:.2},g),LEN=[52,36,24];
+  return{g,update(o){
+    const t=o.t,ext=o.ext??1,wob=o.wob??1,col=o.color||mix(GLIA,RED,o.act||0),R0=s*(19+11*(1-ext));
+    g.setAttribute('transform',`translate(${f(o.x)} ${f(o.y)})`);
+    g.setAttribute('opacity',f(o.op??1));
+    set(bg,{stroke:col,fill:col});bg.style.display=ext<.03?'none':'';
+    for(const q of segs){
+      const pa=q.par<0?null:segs[q.par],ang=(pa?pa.ang:0)+q.off+wob*.22*Math.sin(t*q.w+q.ph);
+      let L=LEN[q.lv]*q.len*ext*s;if(o.dir!=null)L*=1+(o.reach||0)*Math.max(0,Math.cos(ang-o.dir))**3;
+      const sx=pa?pa.ex:Math.cos(ang)*R0*.8,sy=pa?pa.ey:Math.sin(ang)*R0*.8;
+      q.ang=ang;q.ex=sx+Math.cos(ang)*L;q.ey=sy+Math.sin(ang)*L;
+      set(q.e,{x1:f(sx),y1:f(sy),x2:f(q.ex),y2:f(q.ey)});if(q.tip)set(q.tip,{cx:f(q.ex),cy:f(q.ey)});
+    }
+    const K=10,pts=[];
+    for(let k=0;k<K;k++){const a=k/K*2*Math.PI,rr=R0*(1+.09*Math.sin(t*1.6+k*1.9+seed)+(o.lump||0)*Math.sin(a*3+t*2));pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(pts[K-1],pts[0]),d=`M${f(m[0])} ${f(m[1])}`;
+    for(let k=0;k<K;k++){const mm=mid(pts[k],pts[(k+1)%K]);d+=`Q${f(pts[k][0])} ${f(pts[k][1])} ${f(mm[0])} ${f(mm[1])}`}
+    set(soma,{d:d+'Z',fill:col});
+    set(hi,{cx:f(-R0*.3),cy:f(-R0*.38),rx:f(R0*.34),ry:f(R0*.2)});
+    set(nuc,{cx:f(R0*.1),cy:f(R0*.12),rx:f(R0*.42),ry:f(R0*.3)});
+  }};
+}
+/* oligodendrocito: soma lila con brazos rectos; los brazos "a medida" (arms) llegan hasta un axón y los demás irradian */
+function makeOligo(p,seed,s=1){
+  const r=rng(seed*7+11),g=el('g',{},p),bg=el('g',{'stroke-linecap':'round',fill:'none'},g),N=9,Q=[];
+  for(let i=0;i<N;i++)Q.push({e:el('path',{},bg),tw:[el('line',{},bg),el('line',{},bg)],a:i/N*2*Math.PI+(r()-.5)*.6,len:.8+r()*.5,w:.6+r()*.8,ph:r()*6});
+  const soma=el('path',{},g),hi=el('ellipse',{fill:'#fff',opacity:.35},g),nuc=el('ellipse',{fill:'#000',opacity:.2},g);
+  return{g,update(o){
+    const t=o.t,ext=o.ext??1,wob=o.wob??1,col=o.color||OLI,R0=s*(19+11*(1-ext)),T=o.arms||[],nd=o.nd??5,extC=o.extC??ext;
+    g.setAttribute('transform',`translate(${f(o.x)} ${f(o.y)})`);
+    g.setAttribute('opacity',f(o.op??1));
+    set(bg,{stroke:col});
+    Q.forEach((q,i)=>{
+      const cu=i<T.length,df=!cu&&(i-T.length)<nd;
+      if(!cu&&!df){q.e.style.display='none';q.tw.forEach(w=>w.style.display='none');return}
+      const sw=Math.sin(t*q.w+q.ph);let ex,ey,a2=0;
+      if(cu){ex=(T[i][0]-o.x)*extC;ey=(T[i][1]-o.y)*extC;q.tw.forEach(w=>w.style.display='none')}
+      else{a2=q.a+wob*.22*sw;const L=R0*.8+70*s*q.len*ext;ex=Math.cos(a2)*L;ey=Math.sin(a2)*L}
+      const px=-ey,py=ex,pl=Math.hypot(px,py)||1,bw=wob*9*sw*(cu?.6:1);
+      set(q.e,{d:`M0 0Q${f(ex/2+px/pl*bw)} ${f(ey/2+py/pl*bw)} ${f(ex)} ${f(ey)}`,'stroke-width':f((cu?9:6.5)*s),stroke:col});q.e.style.display=ext<.03&&!cu?'none':'';
+      if(!cu)q.tw.forEach((w,j)=>{const k=j?1:-1,b=a2+k*.55,l=24*s*ext;set(w,{x1:f(ex),y1:f(ey),x2:f(ex+Math.cos(b)*l),y2:f(ey+Math.sin(b)*l),'stroke-width':f(3.4*s),stroke:col});w.style.display=ext<.03?'none':''});
+    });
+    const K=10,pts=[];
+    for(let k=0;k<K;k++){const a=k/K*2*Math.PI,rr=R0*(1+.07*Math.sin(t*1.4+k*1.9+seed)+(o.lump||0)*Math.sin(a*3+t*2));pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(pts[K-1],pts[0]),d=`M${f(m[0])} ${f(m[1])}`;
+    for(let k=0;k<K;k++){const mm=mid(pts[k],pts[(k+1)%K]);d+=`Q${f(pts[k][0])} ${f(pts[k][1])} ${f(mm[0])} ${f(mm[1])}`}
+    set(soma,{d:d+'Z',fill:col});
+    set(hi,{cx:f(-R0*.3),cy:f(-R0*.38),rx:f(R0*.34),ry:f(R0*.2)});
+    set(nuc,{cx:f(R0*.1),cy:f(R0*.12),rx:f(R0*.42),ry:f(R0*.3)});
+  }};
+}
+
+/* tramo de mielina (crema) que crece desde el centro; d = daño 0..1, th = grosor */
+/* astrocito: soma naranja con muchas ramas y ramitas finas en forma de estrella; los brazos "a medida" (arms) terminan en un pie; hyp = reactividad (ramas gruesas) */
+function makeAstro(p,seed,s=1){
+  const r=rng(seed*7+11),g=el('g',{},p),bg=el('g',{'stroke-linecap':'round',fill:'none'},g),N=14,Q=[];
+  for(let i=0;i<N;i++)Q.push({e:el('path',{},bg),tw:[el('line',{},bg),el('line',{},bg),el('line',{},bg),el('line',{},bg)],ft:el('circle',{},bg),a:i/N*2*Math.PI+(r()-.5)*.4,len:.8+r()*.5,w:.6+r()*.8,ph:r()*6});
+  const soma=el('path',{},g),hi=el('ellipse',{fill:'#fff',opacity:.35},g),nuc=el('ellipse',{fill:'#000',opacity:.2},g);
+  return{g,update(o){
+    const t=o.t,ext=o.ext??1,wob=o.wob??1,hyp=o.hyp||0,col=o.color||mix(AST,'#ff7a45',hyp),R0=s*(19+11*(1-ext))*(1+.35*hyp),T=o.arms||[],nd=o.nd??10,extC=o.extC??ext,k=1+1.1*hyp;
+    g.setAttribute('transform',`translate(${f(o.x)} ${f(o.y)})`);g.setAttribute('opacity',f(o.op??1));
+    set(bg,{stroke:col});
+    Q.forEach((q,i)=>{
+      const cu=i<T.length,df=!cu&&(i-T.length)<nd;
+      if(!cu&&!df){q.e.style.display='none';q.tw.forEach(w=>w.style.display='none');q.ft.style.display='none';return}
+      const sw=Math.sin(t*q.w+q.ph);let ex,ey,a2=0;
+      if(cu){ex=(T[i][0]-o.x)*extC;ey=(T[i][1]-o.y)*extC;a2=Math.atan2(ey,ex)}
+      else{a2=q.a+wob*.2*sw;const L=(R0*.8+62*s*q.len*ext)*(1-.15*hyp);ex=Math.cos(a2)*L;ey=Math.sin(a2)*L}
+      const px=-ey,py=ex,pl=Math.hypot(px,py)||1,bw=wob*7*sw*(cu?.5:1);
+      set(q.e,{d:`M0 0Q${f(ex/2+px/pl*bw)} ${f(ey/2+py/pl*bw)} ${f(ex)} ${f(ey)}`,'stroke-width':f((cu?8:5.2)*s*k),stroke:col});q.e.style.display=ext<.03&&!cu?'none':'';
+      if(cu){q.tw.forEach(w=>w.style.display='none');set(q.ft,{cx:f(ex),cy:f(ey),r:f(9*s*k),fill:col});q.ft.style.display=extC>.6?'':'none'}
+      else{q.ft.style.display='none';q.tw.forEach((w,j)=>{const sg=j%2?1:-1,mid=j<2,b=a2+sg*(mid?.8:.55),l=(mid?16:21)*s*ext*(1-.55*hyp),bx=mid?ex*.55:ex,by=mid?ey*.55:ey;set(w,{x1:f(bx),y1:f(by),x2:f(bx+Math.cos(b)*l),y2:f(by+Math.sin(b)*l),'stroke-width':f(3*s*k),stroke:col});w.style.display=ext<.03?'none':''})}
+    });
+    const K=10,pts=[];
+    for(let q=0;q<K;q++){const a=q/K*2*Math.PI,rr=R0*(1+.07*Math.sin(t*1.4+q*1.9+seed)+(o.lump||0)*Math.sin(a*3+t*2));pts.push([Math.cos(a)*rr,Math.sin(a)*rr])}
+    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let m=mid(pts[K-1],pts[0]),d=`M${f(m[0])} ${f(m[1])}`;
+    for(let q=0;q<K;q++){const mm=mid(pts[q],pts[(q+1)%K]);d+=`Q${f(pts[q][0])} ${f(pts[q][1])} ${f(mm[0])} ${f(mm[1])}`}
+    set(soma,{d:d+'Z',fill:col});
+    set(hi,{cx:f(-R0*.3),cy:f(-R0*.38),rx:f(R0*.34),ry:f(R0*.2)});
+    set(nuc,{cx:f(R0*.1),cy:f(R0*.12),rx:f(R0*.42),ry:f(R0*.3)});
+  }};
+}
+const soma=(p,x,y,r=46)=>{el('circle',{cx:x,cy:y,r,fill:'url(#gN)'},p);el('circle',{cx:x-5,cy:y-5,r:r*.32,fill:'#9c2f5c',opacity:.55},p)};
+/* ---------- escenas ---------- */
+const mk=(k,p,seed,s)=>{const m=[makeGlia,makeOligo,makeAstro][k](p,seed,s);return(t,x,y,ext=1,o=1)=>m.update({t,x,y,ext,op:o,nd:k===2?12:k===1?6:undefined})};
+const CELLC=[MIC,OLI,AST];
+const SC=[
+{name:'Título',para:-1,segs:[{d:5}],tail:0,build(g){
+  const c=[0,1,2].map(k=>mk(k,g,k+1,1.5)),t1=txt(g,800,580,'Células glías',130,'#fff6dc','middle',900),t2=txt(g,800,665,'Las otras habitantes del cerebro',48,GOLD,'middle',800);
+  return lt=>{c.forEach((u,k)=>u(lt+k,470+k*330,310,ease((lt-.2*k)/1.6)));op(t1,ease((lt-.9)/1));op(t2,ease((lt-1.5)/1))};
+}},
+{name:'Más que pegamento',para:0,segs:[
+  'Cuando pensamos en el cerebro, casi siempre pensamos en neuronas.',
+  'Pero las neuronas no trabajan solas: viven rodeadas de otras células llamadas glías, que en el cerebro humano son casi tan numerosas como ellas.',
+  'La palabra glía viene del griego y significa “pegamento”, porque durante más de un siglo se creyó que solo servían para rellenar los huecos.'],
+ build(g){
+  const field=el('g',{},g),np=[[200,200,15],[600,150,16],[1000,210,17],[1340,170,18],[330,460,19],[800,440,20],[1210,470,21]];
+  const ns=np.map(([x,y,sd])=>makeNeuron(field,{x,y,s:.55,seed:sd,axon:150,dend:4}));
+  const gp=[[470,330,0],[780,290,1],[1130,380,2],[260,350,2],[1470,330,0],[560,520,1],[1000,540,2],[1400,520,1]];
+  const gs=gp.map(([x,y,k],i)=>({u:mk(k,field,30+i,.55),x,y}));
+  const lN=txt(g,600,90,'Neuronas',54,NEU,'middle',900),lG=txt(g,1010,90,'+ Glías',54,'#fff6dc','middle',900),lP=txt(g,800,705,'γλία = “pegamento”',52,GOLD,'middle',900);
+  return(lt,A)=>{
+    ns.forEach((n,i)=>n.pulse(lt+i*.7,.6));
+    const e=ease(A.st(1)/1.4);gs.forEach((q,i)=>q.u(lt+i,q.x,q.y,e,e));
+    op(lN,ease(lt/.8));op(lG,e);op(lP,A.i>=2?ease(A.st(2)/.8):0);
+  };
+}},
+{name:'Qué hacen',para:1,segs:[
+  'Hoy sabemos que eso era un error.',
+  'Las glías no envían impulsos eléctricos como las neuronas, pero hacen todo lo demás que mantiene al cerebro funcionando: lo limpian, lo aíslan, lo alimentan, lo equilibran y lo reparan.'],
+ build(g){
+  const n=makeNeuron(g,{x:330,y:470,s:1.15,seed:7,axon:300});
+  const head=txt(g,1250,140,'Más que pegamento',58,'#fff6dc','middle',900),lN=txt(g,330,300,'Neurona',44,NEU);
+  const rows=[['Limpian',0],['Aíslan',1],['Alimentan',2],['Equilibran',2],['Reparan',2]].map(([w,k],i)=>{
+    const c=CELLC[k],cy=270+i*100,cg=el('g',{},g),u=mk(k,cg,40+i,.38);
+    el('rect',{x:1170,y:cy-38,width:330,height:76,rx:38,fill:c,'fill-opacity':.16,stroke:c,'stroke-width':3},cg);
+    const t=txt(cg,1335,cy+13,w,40,c,'middle',900);return{cg,u,cy}});
+  return(lt,A)=>{
+    n.pulse(lt,1.1,A.i===1);op(head,ease(lt/.8));op(lN,ease(lt/.8));
+    rows.forEach((r,i)=>{const v=A.i>=1?ease((A.st(1)-.8-i*2.4)/.6):0;op(r.cg,v);r.u(lt+i,1110,r.cy,v,1)});
+  };
+}},
+{name:'Los tres tipos',para:1,segs:[
+  'En esta serie conoceremos a las tres glías principales.',
+  'Las microglías son las vigilantes: patrullan el cerebro y eliminan lo dañado.',
+  'Los oligodendrocitos son los aislantes: envuelven los axones en mielina para que los impulsos viajen mucho más rápido.',
+  'Y los astrocitos son los cuidadores: alimentan, equilibran y reparan.'],
+ build(g){
+  const head=txt(g,800,95,'Las tres glías principales',58,'#fff6dc','middle',900);
+  const D=[['Microglías','Vigilan y limpian'],['Oligodendrocitos','Aíslan los axones'],['Astrocitos','Cuidan y reparan']];
+  const cards=D.map(([nm,ro],k)=>{
+    const c=CELLC[k],cx=290+k*510,cg=el('g',{},g);
+    el('rect',{x:cx-220,y:160,width:440,height:560,rx:28,fill:'#10173a',stroke:c,'stroke-width':4},cg);
+    const u=mk(k,cg,50+k,1.15);txt(cg,cx,570,nm,k===1?40:46,c,'middle',900);txt(cg,cx,630,ro,32,WHITE,'middle',700);
+    return{cg,u,cx}});
+  return(lt,A)=>{
+    op(head,ease(lt/.8));
+    cards.forEach((c,k)=>{const sh=A.i>=k+1,v=sh?ease(A.st(k+1)/.7):0,hl=A.i===k+1?1:.62;
+      op(c.cg,v*hl);c.u(lt+k,c.cx,350,v,1)});
+  };
+}},
+{name:'Historia',para:2,segs:[
+  'Su historia empezó en 1856, cuando el médico alemán Rudolf Virchow describió una sustancia entre las neuronas y la llamó “neuroglía”.',
+  'Durante décadas se les prestó poca atención, pero hoy sabemos que las glías participan en la memoria, en el sueño y en muchas enfermedades del cerebro.'],
+ build(g){
+  const L=el('line',{x1:250,y1:470,x2:1350,y2:470,stroke:'#3a4678','stroke-width':8,'stroke-linecap':'round'},g),Lp=el('line',{x1:250,y1:470,x2:250,y2:470,stroke:GOLD,'stroke-width':8,'stroke-linecap':'round'},g);
+  const d1=el('circle',{cx:380,cy:470,r:20,fill:GOLD},g),d2=el('circle',{cx:1220,cy:470,r:20,fill:GOLD},g);
+  const old=mk(0,g,61,1.1),a=[0,1,2].map(k=>mk(k,g,62+k,.85));
+  const y1=txt(g,380,395,'1856',96,'#fff6dc','middle',900),v1=txt(g,380,545,'Rudolf Virchow',40,GOLD),v2=txt(g,380,595,'la llama “neuroglía”',34,WHITE,'middle',700);
+  const y2=txt(g,1220,395,'Hoy',96,'#fff6dc','middle',900),h1=txt(g,1220,545,'Memoria · sueño',38,GOLD),h2=txt(g,1220,595,'y enfermedades del cerebro',34,WHITE,'middle',700);
+  return(lt,A)=>{
+    const e1=ease(lt/.8),e2=A.i>=1?ease(A.st(1)/.8):0;
+    op(L,1);op(d1,e1);op(y1,e1);op(v1,ease((lt-.6)/.8));op(v2,ease((lt-1.2)/.8));
+    set(Lp,{x2:f(250+130*e1+840*(A.i>=1?ease(A.st(1)/1.6):0))});
+    old(lt,380,215,e1*.9,.9);
+    op(d2,e2);op(y2,e2);op(h1,ease((A.st(1)-.6)/.8));op(h2,ease((A.st(1)-1.2)/.8));
+    a.forEach((u,k)=>u(lt+k,1040+k*180,215,e2,e2));
+  };
+}},
+{name:'Cierre',para:3,tail:3,segs:[
+  'Para entender cómo trabajan estos tres equipos, vamos a conocerlos uno por uno.',
+  'Y empecemos por la que reacciona más rápido: la microglía.'],
+ build(g){
+  const cs=[0,1,2].map(k=>mk(k,g,70+k,1.2)),t1=txt(g,800,430,'Células glías',100,'#fff6dc','middle',900),t2=txt(g,800,515,'tres equipos, un solo cerebro',44,GOLD),
+    c1=txt(g,800,600,'Capítulo 1',44,GOLD,'middle',800),c2=txt(g,800,675,'Microglías',84,MIC,'middle',900);
+  return(lt,A)=>{
+    const k=A.i>=1?ease((A.st(1)-.4)/1.6):0;
+    cs.forEach((u,i)=>{const a=lt*.28+i*2*Math.PI/3-Math.PI/2,ox=800+520*Math.cos(a),oy=430+195*Math.sin(a);
+      if(i===0)u(lt,lerp(ox,800,k),lerp(oy,290,k),ease(lt/1.2),ease(lt/1.2));else u(lt+i,ox,oy,ease(lt/1.2),(1-k)*ease(lt/1.2))});
+    op(t1,ease(lt/.8)*(1-k));op(t2,ease((lt-.3)/.8)*(1-k));op(c1,k);op(c2,k);
+  };
+}}
+];
+
+
+/* ---------- motor de tiempo ---------- */
+const svg=document.getElementById('svg'),root=document.getElementById('scenes'),cap=document.getElementById('cap');
+const dust=document.getElementById('dust'),dr=rng(99),motes=[...Array(60)].map(()=>({x:dr()*1640,y:dr()*900,r:1+dr()*3,v:4+dr()*10,ph:dr()*6}));
+motes.forEach(m=>m.e=el('circle',{r:f(m.r),fill:'#9fb0ff',opacity:f(.1+m.r*.03)},dust));
+const drawDust=t=>{for(const m of motes)set(m.e,{cx:f((m.x+t*m.v)%1640-20),cy:f(m.y+Math.sin(t*.3+m.ph)*14)})};
+SC.forEach(sc=>{sc.g=el('g',{},root);sc.draw=sc.build(sc.g)});
+
+let WPS=2.35,TL=[],TOTAL=0,t=3.2,playing=false,last=null,dirty=true,showCaps=true;
+const segDur=s=>typeof s==='object'?s.d:Math.max(2.4,s.trim().split(/\s+/).length/WPS+.7);
+function layout(){TOTAL=0;TL=SC.map(sc=>{const ds=sc.segs.map(segDur),starts=[];let a=0;ds.forEach(d=>{starts.push(a);a+=d});const o={sc,start:TOTAL,D:a+(sc.tail??.6),ds,starts,spoken:a};TOTAL+=o.D;return o})}
+layout();
+
+const chips=document.getElementById('chips');
+chips.innerHTML=SC.map((s,i)=>`<button type="button" data-i="${i}">${i+1}. ${s.name}</button>`).join('');
+const chipEls=[...chips.children];
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;t=TL[+b.dataset.i].start+.01;dirty=true});
+
+function sceneAt(x){let k=TL.findIndex(o=>x<o.start+o.D);return k<0?TL.length-1:k}
+function render(x){
+  drawDust(x);
+  const k=sceneAt(x),o=TL[k],lt=x-o.start;
+  TL.forEach((q,i)=>{q.sc.g.style.display=i===k?'':'none'});
+  let si=0;o.starts.forEach((s,i)=>{if(lt>=s)si=i});
+  const A={i:si,n:o.ds.length,st:i=>lt-o.starts[i],d:i=>o.ds[i],sp:i=>clamp((lt-o.starts[i])/o.ds[i])};
+  const fin=k===TL.length-1?1:clamp((o.D-lt)/.5);
+  o.sc.g.setAttribute('opacity',f(Math.min(k===0?1:clamp(lt/.5),fin)));
+  o.sc.draw(lt,A);
+  const s=o.sc.segs[si];cap.textContent=showCaps&&typeof s==='string'&&lt<o.spoken?s:'';
+  chipEls.forEach((c,i)=>c.classList.toggle('on',i===k));
+}
+window.renderAt=x=>{t=x;render(x)};window.getTotal=()=>TOTAL;window.getSegs=()=>TL.flatMap(o=>o.starts.map((s,i)=>[o.start+s,o.ds[i]]));
+window.setCaptions=v=>{showCaps=v;dirty=true};
+
+const playB=document.getElementById('play'),seek=document.getElementById('seek'),time=document.getElementById('time'),stage=document.getElementById('stage');
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const updBtn=()=>{playB.textContent=playing?'Pausa':'Reproducir'};
+const toggle=()=>{if(!playing&&t>=TOTAL-.05)t=0;playing=!playing;last=null;updBtn()};
+playB.addEventListener('click',toggle);
+seek.addEventListener('input',()=>{t=seek.value/1000*TOTAL;dirty=true});
+document.getElementById('speed').addEventListener('change',e=>{const fr=t/TOTAL;WPS=+e.target.value;layout();t=fr*TOTAL;dirty=true});
+const capsB=document.getElementById('caps');capsB.addEventListener('change',()=>{showCaps=capsB.checked;dirty=true});
+const fsB=document.getElementById('fs'),goFs=()=>{try{const p=document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen();p&&p.catch&&p.catch(()=>{})}catch(e){}};
+fsB.addEventListener('click',goFs);
+let idle;stage.addEventListener('mousemove',()=>{stage.classList.remove('nocur');clearTimeout(idle);idle=setTimeout(()=>stage.classList.add('nocur'),1500)});
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.code==='Space'){if(tag==='BUTTON'||tag==='SELECT'||tag==='INPUT')return;e.preventDefault();toggle()}
+  else if(e.key==='Home'){t=0;dirty=true}
+  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){if(tag==='INPUT')return;const k=sceneAt(t)+(e.key==='ArrowRight'?1:-1);if(TL[k]){t=TL[k].start+.01;dirty=true}}
+  else if(e.key==='c'||e.key==='C'){capsB.checked=!capsB.checked;showCaps=capsB.checked;dirty=true}
+  else if(e.key==='f'||e.key==='F')goFs();
+});
+
+document.getElementById('guion').innerHTML=[0,1,2,3].map(p=>'<p>'+SC.filter(s=>s.para===p).flatMap(s=>s.segs).join(' ')+'</p>').join('');
+
+function frame(ts){
+  if(playing){if(last!=null)t+=(ts-last)/1000;if(t>=TOTAL){t=TOTAL;playing=false;updBtn()}dirty=true}
+  last=ts;
+  if(dirty){render(t);seek.value=Math.round(t/TOTAL*1000);time.textContent=mmss(t)+' / '+mmss(TOTAL);dirty=false}
+  requestAnimationFrame(frame);
+}
+if(!window.__noLoop)requestAnimationFrame(frame);else render(t);
+}
+</script>

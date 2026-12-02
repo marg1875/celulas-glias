@@ -6,13 +6,14 @@ Serie de videos divulgativos en español sobre las células gliales, con el mism
 
 | Video | Animación (HTML/SVG) | Exportación sin voz | Duración |
 |---|---|---|---|
+| **Introducción**: qué son las células glías y las tres que veremos | `introduccion.html` | `introduccion_sin_voz.mp4` | 1:50 |
 | **Microglías**: las guardianas del cerebro (defensa inmunitaria) | `microglias.html` | `microglias_sin_voz.mp4` | 3:00 |
 | **Oligodendrocitos**: los aislantes del cerebro (mielina) | `oligodendrocitos.html` | `oligodendrocitos_sin_voz.mp4` | 3:28 |
 | **Astrocitos**: los cuidadores del cerebro (apoyo, equilibrio y reparación) | `astrocitos.html` | `astrocitos_sin_voz.mp4` | 3:26 |
 
-Cada animación tiene 8 escenas con subtítulos, selector de ritmo (lento / normal / rápido) y se abre en cualquier navegador. Los MP4 están en 1920×1080 a 30 fps, sin narración, listos para añadir la voz.
+Orden de la serie: introducción, microglías, oligodendrocitos y astrocitos. Cada animación tiene entre 6 y 8 escenas con subtítulos, selector de ritmo (lento / normal / rápido) y se abre en cualquier navegador. Los MP4 están en 1920×1080 a 30 fps, sin narración, listos para añadir la voz.
 
-Cada célula tiene su propio color: microglía verde menta, oligodendrocito lila (mielina crema) y astrocito naranja.
+La introducción usa dorado como acento y presenta a las tres glías juntas. Cada célula tiene su propio color: microglía verde menta, oligodendrocito lila (mielina crema) y astrocito naranja.
 
 ## Cómo usarlo
 
